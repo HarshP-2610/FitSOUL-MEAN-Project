@@ -1,0 +1,246 @@
+<div class="register-container">
+  <div class="register-background">
+    <div class="register-overlay"></div>
+  </div>
+  
+  <div class="register-content">
+    <div class="register-card">
+      <div class="register-header">
+        <h1 class="register-title">Join Our Fitness Community</h1>
+        <p class="register-subtitle">Create your account and start your transformation journey</p>
+      </div>
+
+      <form class="register-form" (ngSubmit)="onSubmit()">
+        @if (serverError) {
+          <div class="server-error">{{ serverError }}</div>
+        }
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name" class="form-label">Full Name *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              [(ngModel)]="name"
+              placeholder="Enter your full name"
+              required
+              class="form-input"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mobileNo" class="form-label">Mobile Number *</label>
+            <input
+              type="tel"
+              id="mobileNo"
+              name="mobileNo"
+              [(ngModel)]="mobileNo"
+              placeholder="Enter your mobile number"
+              required
+              class="form-input"
+              [class.error]="mobileNo && !isValidMobile(mobileNo)"
+              maxlength="15"
+            />
+            @if (mobileNo && !isValidMobile(mobileNo)) {
+              <span class="error-message">Please enter a valid 10-15 digit mobile number</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gender" class="form-label">Gender *</label>
+            <select
+              id="gender"
+              name="gender"
+              [(ngModel)]="gender"
+              required
+              class="form-input form-select"
+            >
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer-not-to-say">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dob" class="form-label">Date of Birth *</label>
+            <input
+              type="date"
+              id="dob"
+              name="dob"
+              [(ngModel)]="dob"
+              required
+              class="form-input"
+              [max]="getMaxDate()"
+              [min]="getMinDate()"
+            />
+            @if (dob) {
+              <span class="field-hint">Must be at least 13 years old</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address" class="form-label">Address *</label>
+          <textarea
+            id="address"
+            name="address"
+            [(ngModel)]="address"
+            placeholder="Enter your full address"
+            required
+            class="form-input form-textarea"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required
+            class="form-input"
+            [class.error]="email && !isValidEmail(email)"
+          />
+          @if (email && !isValidEmail(email)) {
+            <span class="error-message">Please enter a valid email address</span>
+          }
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password" class="form-label">Password *</label>
+            <div class="password-input-wrapper">
+              <input
+                [type]="showPassword() ? 'text' : 'password'"
+                id="password"
+                name="password"
+                [(ngModel)]="password"
+                placeholder="Create a password"
+                required
+                class="form-input password-input"
+                [class.error]="password && password.length < 6"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePasswordVisibility()"
+                aria-label="Toggle password visibility"
+              >
+                {{ showPassword() ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            @if (password && password.length < 6) {
+              <span class="error-message">Password must be at least 6 characters</span>
+            } @else if (password) {
+              <span class="field-hint">Minimum 6 characters</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password *</label>
+            <div class="password-input-wrapper">
+              <input
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                id="confirmPassword"
+                name="confirmPassword"
+                [(ngModel)]="confirmPassword"
+                placeholder="Confirm your password"
+                required
+                class="form-input password-input"
+                [class.error]="confirmPassword && password !== confirmPassword"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="toggleConfirmPasswordVisibility()"
+                aria-label="Toggle confirm password visibility"
+              >
+                {{ showConfirmPassword() ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            @if (confirmPassword && password !== confirmPassword) {
+              <span class="error-message">Passwords do not match</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              [(ngModel)]="acceptTerms"
+              name="acceptTerms"
+              class="checkbox-input"
+              required
+            />
+            <span class="checkbox-text">I agree to the <a href="#" class="terms-link">Terms and Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a> *</span>
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-register-submit"
+          [disabled]="isSubmitting() || !isFormValid()"
+        >
+          @if (isSubmitting()) {
+            <span class="loading-spinner"></span>
+            <span>Creating Account...</span>
+          } @else {
+            <span>REGISTER</span>
+          }
+        </button>
+      </form>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-text">OR</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="social-register">
+        <button
+          type="button"
+          class="social-btn google-btn"
+          (click)="onSocialRegister('google')"
+        >
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <button
+          type="button"
+          class="social-btn microsoft-btn"
+          (click)="onSocialRegister('microsoft')"
+        >
+          <svg class="social-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11.4 11.4H1V1h10.4v10.4z" fill="#F25022"/>
+            <path d="M23 11.4H12.6V1H23v10.4z" fill="#7FBA00"/>
+            <path d="M11.4 23H1V12.6h10.4V23z" fill="#00A4EF"/>
+            <path d="M23 23H12.6V12.6H23V23z" fill="#FFB900"/>
+          </svg>
+          <span>Continue with Microsoft</span>
+        </button>
+      </div>
+
+      <div class="login-link">
+        <p>Do you already have an account? <a (click)="navigateToLogin(); $event.preventDefault()" class="login-now">Login Now</a></p>
+      </div>
+
+      <div class="back-home">
+        <a routerLink="/home" class="back-link">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>

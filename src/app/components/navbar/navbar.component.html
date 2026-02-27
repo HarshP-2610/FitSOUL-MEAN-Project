@@ -1,0 +1,61 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="navbar-container">
+    <div class="logo">
+      <a routerLink="/home" class="brand-modern">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm0 36c-8.837 0-16-7.163-16-16S11.163 4 20 4s16 7.163 16 16-7.163 16-16 16z" fill="url(#grad1)"/>
+          <path d="M26.5 13.5L16 28l1.5-10H13l10.5-14.5L22 13.5h4.5z" fill="url(#grad2)"/>
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3b82f6"/>
+              <stop offset="1" stop-color="#22c55e"/>
+            </linearGradient>
+            <linearGradient id="grad2" x1="13" y1="3.5" x2="26.5" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff"/>
+              <stop offset="1" stop-color="#dcfce7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-text">
+          <span class="text-fit">FIT</span><span class="text-soul">SOUL</span>
+        </span>
+      </a>
+    </div>
+    
+    <button class="menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen()" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <ul class="nav-menu" [class.active]="isMenuOpen()">
+      <li class="nav-item">
+        <a (click)="navigateToHome()" class="nav-link">Home</a>
+      </li>
+      <li class="nav-item">
+        <a (click)="scrollToSection('about')" class="nav-link">About</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/locations" (click)="closeMenu()" class="nav-link">Locations</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/membership-plans" (click)="closeMenu()" class="nav-link">Membership Plans</a>
+      </li>
+      <li class="nav-item">
+        <a (click)="scrollToSection('contact')" class="nav-link">Contact</a>
+      </li>
+      <li class="nav-item" *ngIf="!auth.currentUser()">
+        <button class="btn-login" (click)="navigateToLogin()">LOGIN</button>
+      </li>
+      <li class="nav-item" *ngIf="auth.currentUser()">
+        <div class="user-info">
+          <button class="user-chip" (click)="navigateToProfile()" aria-label="Open profile">
+            <span class="user-initial">{{ auth.currentUser()?.name?.charAt(0)?.toUpperCase() }}</span>
+            <span class="user-name">{{ auth.currentUser()?.name }}</span>
+          </button>
+          <button class="btn-logout" (click)="logout()" aria-label="Logout">Logout</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>

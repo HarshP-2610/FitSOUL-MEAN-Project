@@ -1,0 +1,234 @@
+<div class="profile-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="avatar">{{ auth.currentUser()?.name?.charAt(0)?.toUpperCase() }}</div>
+      <h3 class="welcome-text">Welcome, {{ auth.currentUser()?.name }}</h3>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <button 
+        [class.active]="activeTab === 'profile'" 
+        (click)="activeTab = 'profile'">
+        Dashboard
+      </button>
+      <button 
+        [class.active]="activeTab === 'membership'" 
+        (click)="activeTab = 'membership'">
+        Your Membership
+      </button>
+      <button 
+        [class.active]="activeTab === 'password'" 
+        (click)="activeTab = 'password'">
+        Change Password
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="logout()" class="logout-btn">
+        Log Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <main class="content-area">
+    <h2 class="section-title">
+      <ng-container [ngSwitch]="activeTab">
+        <span *ngSwitchCase="'profile'">Your personal profile info</span>
+        <span *ngSwitchCase="'membership'">Your Membership Plan</span>
+        <span *ngSwitchCase="'password'">Change Password</span>
+      </ng-container>
+    </h2>
+
+    <!-- Profile Tab -->
+    <div *ngIf="activeTab === 'profile'" class="tab-content profile-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" [(ngModel)]="profileData.name" placeholder="Name">
+        </div>
+        <div class="form-group">
+          <label>Personal phone number</label>
+          <input type="tel" [(ngModel)]="profileData.mobileNo" placeholder="+91 123 456 7890">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Gender</label>
+          <select [(ngModel)]="profileData.gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" [(ngModel)]="profileData.dob">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" [(ngModel)]="profileData.address" placeholder="Address">
+        </div>
+        <div class="form-group">
+          <label>Your e-mail</label>
+          <input type="email" [value]="profileData.email" disabled class="disabled-input">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-save" (click)="saveProfile()">Correct. Save info</button>
+      </div>
+    </div>
+
+    <!-- Membership Tab -->
+    <div *ngIf="activeTab === 'membership'" class="tab-content membership-info">
+      <div class="membership-card" *ngIf="auth.currentUser()?.membership?.planName; else noPlan">
+        <div class="plan-header">
+          <h3>{{ auth.currentUser()?.membership?.planName }}</h3>
+          <span class="status-badge" [class]="auth.currentUser()?.membership?.status">{{ auth.currentUser()?.membership?.status | titlecase }}</span>
+        </div>
+        <div class="plan-dates">
+          <p><strong>Start Date:</strong> {{ auth.currentUser()?.membership?.startDate | date:'mediumDate' }}</p>
+          <p><strong>End Date:</strong> {{ auth.currentUser()?.membership?.endDate | date:'mediumDate' }}</p>
+          <p *ngIf="auth.currentUser()?.membership?.price"><strong>Price:</strong> {{ auth.currentUser()?.membership?.price }}</p>
+          <p *ngIf="auth.currentUser()?.membership?.transactionId"><strong>Transaction ID:</strong> {{ auth.currentUser()?.membership?.transactionId }}</p>
+          <p *ngIf="auth.currentUser()?.membership?.paymentMethod"><strong>Payment Method:</strong> {{ auth.currentUser()?.membership?.paymentMethod }}</p>
+          <p *ngIf="auth.currentUser()?.membership?.purchaseDate"><strong>Purchase Date:</strong> {{ auth.currentUser()?.membership?.purchaseDate | date:'mediumDate' }}</p>
+          
+          <div class="receipt-action">
+            <button class="btn-receipt" (click)="downloadReceipt()">
+              <span class="icon">📄</span> Download Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+      <ng-template #noPlan>
+        <div class="no-plan">
+          <p>You don't have an active membership.</p>
+          <a routerLink="/membership-plans" class="btn-link">View Plans</a>
+        </div>
+      </ng-template>
+    </div>
+
+      <!-- Hidden Receipt Template -->
+      <div id="receipt-template" class="receipt-container">
+        <!-- Decorative Background -->
+        <div class="receipt-bg-pattern"></div>
+        <div class="receipt-accent-bar"></div>
+
+        <!-- Receipt Header -->
+        <div class="receipt-header">
+          <div class="brand-section">
+            <div class="logo-circle">
+              <span class="logo-icon">⚡</span>
+            </div>
+            <div class="brand-text">
+              <h1>FitSoul</h1>
+              <span class="brand-tagline">Elevate Your Spirit</span>
+            </div>
+          </div>
+          <div class="receipt-status">
+            <span class="status-pill">PAID</span>
+            <span class="receipt-id">#{{ auth.currentUser()?.membership?.transactionId }}</span>
+          </div>
+        </div>
+
+        <!-- Meta Grid -->
+        <div class="receipt-grid">
+          <div class="grid-item">
+            <label>Billed To</label>
+            <p class="highlight">{{ auth.currentUser()?.name }}</p>
+            <p>{{ auth.currentUser()?.email }}</p>
+            <p>{{ auth.currentUser()?.mobileNo }}</p>
+          </div>
+          <div class="grid-item text-right">
+            <label>Date Issued</label>
+            <p class="highlight">{{ auth.currentUser()?.membership?.purchaseDate | date:'MMMM d, y' }}</p>
+            <label class="mt-2">Payment Method</label>
+            <p>{{ auth.currentUser()?.membership?.paymentMethod || 'Card' }}</p>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <div class="receipt-body">
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Period</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="item-name">{{ auth.currentUser()?.membership?.planName }} Membership</span>
+                  <span class="item-sub">Premier Access Tier</span>
+                </td>
+                <td>
+                  {{ auth.currentUser()?.membership?.startDate | date:'mediumDate' }} — 
+                  {{ auth.currentUser()?.membership?.endDate | date:'mediumDate' }}
+                </td>
+                <td class="text-right amount-cell">{{ auth.currentUser()?.membership?.price }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Totals -->
+        <div class="receipt-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>{{ auth.currentUser()?.membership?.price }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (0%)</span>
+            <span>₹0</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Paid</span>
+            <span>{{ auth.currentUser()?.membership?.price }}</span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="receipt-footer">
+          <div class="footer-message">
+            Thank you for investing in yourself!
+          </div>
+          <div class="footer-contact">
+            www.fitsoul.com &bull; support@fitsoul.com &bull; +91 800-FIT-SOUL
+          </div>
+          <div class="barcode">
+            ||| || ||| | |||| ||| || || ||| || ||||
+          </div>
+        </div>
+      </div>
+
+    <!-- Password Tab -->
+    <div *ngIf="activeTab === 'password'" class="tab-content password-form">
+      <div class="form-group">
+        <label>Old password *</label>
+        <input type="password" [(ngModel)]="passwordData.oldPassword" placeholder="*********">
+      </div>
+      <div class="form-group">
+        <label>New password *</label>
+        <input type="password" [(ngModel)]="passwordData.newPassword" placeholder="*********">
+      </div>
+      <div class="form-group">
+        <label>Confirm new password *</label>
+        <input type="password" [(ngModel)]="passwordData.confirmPassword" placeholder="*********">
+      </div>
+      
+      <div class="form-actions">
+        <button class="btn-save" (click)="changePassword()">Change Password</button>
+      </div>
+    </div>
+
+  </main>
+</div>

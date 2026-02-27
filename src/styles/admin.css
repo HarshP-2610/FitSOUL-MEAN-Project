@@ -1,0 +1,65 @@
+/* Admin Panel Theme: modern, glassy, and friendly */
+:root{
+  --admin-bg-1: linear-gradient(180deg,#07080a,#0b0f12);
+  --admin-accent: linear-gradient(90deg,#06b6d4,#86efac);
+  --admin-accent-solid: #06b6d4;
+  --admin-cta: #06b6d4;
+  --admin-muted: #94a3b8;
+  --card-bg: rgba(255,255,255,0.03);
+  --glass-border: rgba(255,255,255,0.04);
+  --glass-blur: 6px;
+}
+
+/* Layout */
+.admin-layout{display:flex;min-height:80vh;background:var(--admin-bg-1);color:#e6eef8}
+.admin-sidebar{width:300px;padding:2.25rem;background:rgba(6,6,8,0.85);backdrop-filter: blur(8px);border-right:1px solid rgba(255,255,255,0.03)}
+.admin-main{flex:1;padding:2.5rem;}
+
+/* Sidebar styles */
+.admin-sidebar .brand{font-family:'Playfair Display',serif;font-size:1.45rem;margin-bottom:1.25rem;color:#fff;letter-spacing:0.4px}
+.admin-sidebar nav ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.35rem}
+.admin-sidebar nav a{display:flex;align-items:center;padding:0.65rem 0.6rem;border-radius:10px;color:var(--admin-muted);transition:all .18s ease}
+.admin-sidebar nav a:hover{transform:translateX(6px);color:#fff}
+.admin-sidebar nav a.active{background:var(--admin-accent);color:#001f1a;font-weight:700;box-shadow:0 6px 18px rgba(6,182,212,0.08)}
+.admin-sidebar nav a .icon{width:26px;height:26px;display:inline-grid;place-items:center;margin-right:0.6rem}
+
+/* Dashboard stats */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.stat{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:1.25rem;border-radius:12px;border:1px solid var(--glass-border);box-shadow:0 6px 18px rgba(3,7,18,0.6);}
+.stat .value{font-size:1.65rem;font-weight:800;color:var(--admin-accent-solid)}
+.stat .label{color:var(--admin-muted);margin-top:0.35rem}
+
+/* Common table styles */
+.table{width:100%;border-collapse:collapse;background:transparent;border-radius:12px;overflow:hidden}
+.table th, .table td{padding:0.8rem;border-bottom:1px solid rgba(255,255,255,0.02);text-align:left}
+.table thead tr{background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
+.table tr:hover td{background:rgba(255,255,255,0.01)}
+
+/* Buttons */
+.btn{background:transparent;border:1px solid rgba(134,239,172,0.25);color:var(--admin-accent-solid);padding:0.45rem 0.65rem;border-radius:8px;cursor:pointer;transition:all .14s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(6,182,212,0.06)}
+.btn-danger{border-color:rgba(255,107,107,0.18);color:#ff6b6b}
+
+/* Forms */
+.plan-form{background:var(--card-bg);padding:1rem;border-radius:12px;border:1px solid var(--glass-border);margin-bottom:1rem}
+.plan-form label{display:block;font-size:0.9rem;color:var(--admin-muted);margin-bottom:0.4rem}
+.plan-form input[type="text"],.plan-form input[type="number"],.plan-form textarea{width:100%;padding:0.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:#e6eef8}
+.plan-form textarea{min-height:80px}
+.plan-form .row{display:flex;gap:0.8rem}
+.plan-form .row label{flex:1}
+.plan-form .features{margin-top:0.8rem;margin-bottom:0.8rem}
+.plan-form .form-actions{display:flex;gap:0.6rem;margin-top:0.8rem}
+
+/* Badges */
+.badge{display:inline-block;padding:0.25rem 0.5rem;border-radius:999px;background:linear-gradient(90deg,#22c55e,#06b6d4);color:#012018;font-weight:700;font-size:0.75rem}
+
+/* Small helpers */
+.muted{color:var(--admin-muted)}
+.kv{font-weight:700;color:#cfeee0}
+
+/* Responsive */
+@media (max-width:900px){
+  .admin-sidebar{display:none}
+  .stats-grid{grid-template-columns:repeat(1,1fr)}
+  .plan-form .row{flex-direction:column}
+}

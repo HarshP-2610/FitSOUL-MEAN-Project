@@ -1,0 +1,348 @@
+<!-- Hero Section (Modern Redesign) -->
+<section id="hero" class="hero-modern">
+  <div class="hero-bg-wrapper">
+    <div class="hero-bg-image"></div>
+    <div class="hero-gradient-overlay"></div>
+    <div class="hero-particles"></div>
+  </div>
+  
+  <div class="hero-content-modern">
+    <div class="hero-badge">🚀 REDEFINE YOUR LIMITS</div>
+    <h1 class="hero-title-dynamic">
+      <span class="text-outline">FORGE YOUR</span>
+      <span class="text-filled">ULTIMATE SELF</span>
+    </h1>
+    <p class="hero-subtitle">
+      Experience the fusion of elite training, cutting-edge facilities, and a supportive community. 
+      <span class="highlight">Your evolution begins here.</span>
+    </p>
+    
+    <div class="hero-actions">
+      <button class="btn-neon" (click)="scrollToSection('contact-us')">
+        <span class="btn-text">START TRAINING</span>
+        <span class="btn-glow"></span>
+      </button>
+      <button class="btn-glass" (click)="scrollToSection('programs')">
+        EXPLORE PROGRAMS
+      </button>
+    </div>
+  </div>
+
+
+
+  <div class="scroll-indicator">
+    <div class="mouse">
+      <div class="wheel"></div>
+    </div>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <h2 class="section-title">A SEASONED PERSONAL TRAINER</h2>
+        <p class="section-description">
+          With over a decade of experience in fitness training, our team brings expertise, passion, and dedication to every session. 
+          Our personalized approach focuses on understanding each client's unique goals, challenges, and lifestyle to create 
+          sustainable fitness solutions. From beginners to advanced athletes, our training methodology adapts to ensure 
+          maximum results and long-term success.
+        </p>
+        <p class="section-description">
+          We believe that fitness is not just about physical transformation, but about building confidence, discipline, 
+          and a healthier mindset. Our holistic approach combines strength training, cardiovascular fitness, flexibility, 
+          and nutrition guidance to help clients achieve their best selves.
+        </p>
+        <button class="btn-secondary">READ MORE</button>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=600&auto=format&fit=crop" alt="Personal Trainer" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Programs Section -->
+<section id="programs" class="programs-section">
+  <div class="container">
+    <h2 class="section-title-large">OUR <span class="title-accent">PROGRAMS</span></h2>
+
+    <div class="programs-grid" role="list">
+      @for (service of services(); track service.id) {
+        <div class="program-card" role="listitem" [class.featured]="service.id === 4">
+          <div class="program-icon" aria-hidden="true">
+            @if (service.id === 1) {
+              <span class="material-symbols-outlined icon-workout" aria-hidden="true">fitness_center</span>
+            } @else if (service.id === 2) {
+              <span class="material-symbols-outlined icon-nutrition" aria-hidden="true">restaurant</span>
+            } @else if (service.id === 3) {
+              <span class="material-symbols-outlined icon-yoga" aria-hidden="true">self_improvement</span>
+            } @else {
+              <span class="material-symbols-outlined icon-hiit" aria-hidden="true">whatshot</span>
+            }
+          </div>
+          <h3 class="program-title">{{ service.title }}</h3>
+          <p class="program-desc">{{ service.description }}</p>
+          <a class="program-join" (click)="scrollToSection('contact-us')" role="button" aria-label="Join {{ service.title }}">Join now →</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Membership Plans Section -->
+<section id="membership-plans" class="pricing-section-modern">
+  <div class="pricing-bg-element"></div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Join the Elite</div>
+      <h2 class="section-title-large">UNLEASH YOUR <span class="highlight-gradient">POTENTIAL</span></h2>
+      <p class="section-subtitle">Choose the plan that fits your ambition.</p>
+    </div>
+    
+    <div class="pricing-grid-modern">
+      @for (plan of featuredPlans; track plan.id) {
+        <article class="plan-card" [class.popular]="plan.popular">
+          <div class="card-glow"></div>
+          
+          <header class="plan-header">
+            <h3 class="plan-name">{{ plan.name }}</h3>
+            @if (plan.popular) {
+              <div class="popular-badge">MOST POPULAR</div>
+            }
+          </header>
+
+          <div class="plan-price-section">
+            <div class="price-wrapper">
+              <span class="price-amount">{{ formatINRFromUSD(plan.price) }}</span>
+            </div>
+            <div class="price-billing">/ {{ plan.billing }}</div>
+          </div>
+
+          <div class="plan-description">
+            <p>{{ plan.bestFor || 'Start your fitness journey today.' }}</p>
+          </div>
+
+          <div class="plan-body">
+            <ul class="plan-features">
+              @for (feat of plan.features; track feat) {
+                <li class="feature-item">
+                  <svg class="check-icon" viewBox="0 0 20 20" fill="none">
+                    <path d="M16.7071 5.29289C17.0976 5.68342 17.0976 6.31658 16.7071 6.70711L8.70711 14.7071C8.31658 15.0976 7.68342 15.0976 7.29289 14.7071L3.29289 10.7071C2.90237 10.3166 2.90237 9.68342 3.29289 9.29289C3.68342 8.90237 4.31658 8.90237 4.70711 9.29289L8 12.5858L15.2929 5.29289C15.6834 4.90237 16.3166 4.90237 16.7071 5.29289Z" fill="currentColor"/>
+                  </svg>
+                  <span class="feat-text">{{ feat }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <footer class="plan-footer">
+            <button class="btn-join" (click)="getStarted(plan)">
+              <span>Get started</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none">
+                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </footer>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-section-modern">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">The FitSOUL Advantage</div>
+      <h2 class="section-title-large">WHY WE ARE <span class="highlight-gradient">DIFFERENT</span></h2>
+    </div>
+    
+    <div class="why-choose-grid-bento">
+      @for (item of whyChooseUs(); track item.id; let i = $index) {
+        <div class="bento-card" [class.large]="i === 0 || i === 3">
+          <div class="bento-icon-wrapper">
+            <div class="bento-icon">{{ item.icon }}</div>
+          </div>
+          <div class="bento-content">
+            <h3 class="bento-title">{{ item.title }}</h3>
+            <p class="bento-desc">{{ item.description }}</p>
+          </div>
+          <div class="bento-bg-glow"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+  <!-- Decorative Elements -->
+  <div class="decor-glow-1"></div>
+  <div class="decor-glow-2"></div>
+  
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Success Stories</div>
+      <h2 class="section-title-large">REAL PEOPLE. <span class="highlight-gradient">REAL RESULTS.</span></h2>
+      <div class="watermark-quote">"</div>
+    </div>
+    
+    <div class="testimonials-grid">
+      @for (testimonial of testimonials(); track testimonial.id) {
+        <div class="testimonial-card-modern">
+          <div class="card-glow-border"></div>
+          <div class="testimonial-image-wrapper">
+            <div class="image-border-gradient">
+              <img [src]="testimonial.image" [alt]="testimonial.name" />
+            </div>
+          </div>
+          
+          <div class="testimonial-content">
+            <div class="testimonial-stars">
+              @for (star of getStars(testimonial.rating); track $index) {
+                <span class="star">★</span>
+              }
+            </div>
+            
+            <p class="testimonial-text">"{{ testimonial.text }}"</p>
+            
+            <div class="testimonial-author">
+              <h3 class="author-name">{{ testimonial.name }}</h3>
+              <p class="author-role">{{ testimonial.age }} • {{ testimonial.role }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Booking Section -->
+<!-- Contact Us Section -->
+<section id="contact-us" class="booking-section">
+  <div class="booking-overlay"></div>
+  <div class="container">
+    <div class="booking-content">
+      <div class="booking-text">
+        <h2 class="section-title-large">GET IN TOUCH WITH US</h2>
+        <p class="booking-motivation">
+          Have questions or want to learn more? We'd love to hear from you. Fill out the form below 
+          and our team will get back to you as soon as possible.
+        </p>
+      </div>
+      <form class="booking-form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <input
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="contactForm.name"
+            placeholder="Your Name"
+            required
+            class="form-input"
+          />
+        </div>
+        <div class="form-group">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            [(ngModel)]="contactForm.email"
+            placeholder="Your Email"
+            required
+            class="form-input"
+          />
+        </div>
+        <div class="form-group">
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            [(ngModel)]="contactForm.subject"
+            placeholder="Subject"
+            required
+            class="form-input"
+          />
+        </div>
+        <div class="form-group">
+          <textarea
+            id="message"
+            name="message"
+            [(ngModel)]="contactForm.message"
+            placeholder="Your Message"
+            required
+            class="form-textarea"
+            rows="4"
+          ></textarea>
+        </div>
+        <button type="submit" class="btn-submit" [disabled]="isSubmitting() || !isFormValid()">
+          {{ isSubmitting() ? 'SENDING...' : 'SEND MESSAGE' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3 class="footer-title">MENU</h3>
+        <ul class="footer-menu">
+          <li><a (click)="scrollToSection('hero')">Home</a></li>
+          <li><a (click)="scrollToSection('about')">About</a></li>
+          <li><a (click)="scrollToSection('classes')">Classes</a></li>
+          <li><a (click)="scrollToSection('membership-plans')">Membership Plans</a></li>
+          <li><a (click)="scrollToSection('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title">CONTACT INFO</h3>
+        <ul class="footer-contact">
+          <li><span class="contact-icon">📞</span> (888) 555-0115</li>
+          <li><span class="contact-icon">✉️</span> info@fitsoul.com</li>
+          <li><span class="contact-icon">📍</span> 2872 Weatherman Road, 92488</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3 class="footer-title brand-modern">
+          <svg class="brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 32px; height: 32px;">
+            <path d="M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm0 36c-8.837 0-16-7.163-16-16S11.163 4 20 4s16 7.163 16 16-7.163 16-16 16z" fill="url(#footerGrad1)"/>
+            <path d="M26.5 13.5L16 28l1.5-10H13l10.5-14.5L22 13.5h4.5z" fill="url(#footerGrad2)"/>
+            <defs>
+              <linearGradient id="footerGrad1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3b82f6"/>
+                <stop offset="1" stop-color="#22c55e"/>
+              </linearGradient>
+              <linearGradient id="footerGrad2" x1="13" y1="3.5" x2="26.5" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff"/>
+                <stop offset="1" stop-color="#dcfce7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span style="font-family: 'Poppins', sans-serif;">
+            <span class="text-fit" style="color: #fff; font-weight: 800;">FIT</span><span class="text-soul" style="color: #22c55e; font-weight: 300; font-style: italic; font-family: 'Playfair Display', serif;">SOUL</span>
+          </span>
+        </h3>
+        <p class="footer-description">
+          Transforming lives through fitness, one workout at a time. Our mission is to help you achieve 
+          your fitness goals with personalized training, expert guidance, and unwavering support. Join us 
+          on your journey to a healthier, stronger, and more confident you.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook" class="social-link">📘</a>
+          <a href="#" aria-label="Twitter" class="social-link">🐦</a>
+          <a href="#" aria-label="Instagram" class="social-link">📷</a>
+          <a href="#" aria-label="YouTube" class="social-link">▶️</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2024 FitSOUL.</p>
+    </div>
+  </div>
+</footer>

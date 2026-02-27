@@ -1,0 +1,235 @@
+<div class="payment-wrapper">
+  
+  <!-- Left Side: Trusted Business Info -->
+  <div class="payment-info-sidebar">
+    <div class="business-header">
+      <div class="avatar-group">
+        <div class="avatar">FS</div>
+      </div>
+      <div>
+        <h2 class="business-name">FitSoul</h2>
+        <div class="verification-badge">
+          <span class="icon">✓</span> FitSoul Trusted Business
+        </div>
+      </div>
+    </div>
+
+    <div class="payment-amount-card">
+      <span class="label">Price Summary</span>
+      <h1 class="amount">₹{{ numericPrice }}</h1>
+      <p class="plan-desc">{{ planName }} Membership</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div class="contact-details">
+        <span class="contact-value">{{ userPhone }}</span>
+        <span class="contact-label">Logged in User</span>
+      </div>
+      <div class="arrow">›</div>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-icon">🏷️</div>
+      <div class="offer-details">
+        <span class="offer-value">Offers on UPI</span>
+        <span class="offer-label">Save up to ₹500</span>
+      </div>
+      <div class="arrow">›</div>
+    </div>
+
+    <div class="footer-secure">
+      Secured by <strong>FitSoul pay</strong>
+    </div>
+  </div>
+
+  <!-- Right Side: Payment Options -->
+  <div class="payment-options-container">
+    <div class="options-header">
+      <h3>Payment Options</h3>
+      <button class="close-btn" routerLink="/home">×</button>
+    </div>
+
+    <div class="payment-split-view">
+      <!-- Methods List -->
+      <div class="methods-list">
+        
+        <div class="method-item" [class.active]="selectedMethod === 'UPI'" (click)="selectMethod('UPI')">
+          <div class="method-icon upi-icon">📱</div>
+          <div class="method-info">
+            <span class="method-title">UPI</span>
+            <span class="method-badge">Fastest</span>
+          </div>
+          <div class="method-logos">G Pay PhonePe</div>
+        </div>
+
+        <div class="method-item" [class.active]="selectedMethod === 'Cards'" (click)="selectMethod('Cards')">
+          <div class="method-icon card-icon">💳</div>
+          <div class="method-info">
+            <span class="method-title">Cards</span>
+          </div>
+          <div class="method-logos">Visa MC</div>
+        </div>
+
+        <div class="method-item" [class.active]="selectedMethod === 'NetBanking'" (click)="selectMethod('NetBanking')">
+          <div class="method-icon bank-icon">🏦</div>
+          <div class="method-info">
+            <span class="method-title">Netbanking</span>
+          </div>
+          <div class="method-logos">SBI HDFC</div>
+        </div>
+
+        <div class="method-item" [class.active]="selectedMethod === 'Wallet'" (click)="selectMethod('Wallet')">
+          <div class="method-icon wallet-icon">👛</div>
+          <div class="method-info">
+            <span class="method-title">Wallet</span>
+          </div>
+          <div class="method-logos">Paytm</div>
+        </div>
+
+      </div>
+
+      <!-- Detail View -->
+      <div class="method-detail-view">
+        
+        <!-- UPI Detail -->
+        <div *ngIf="selectedMethod === 'UPI'" class="detail-content fade-in">
+          <h4>Scan with any app</h4>
+          <div class="qr-wrapper">
+            <img [src]="qrCodeUrl" class="qr-code" alt="QR">
+            <div class="logo-overlay">FS</div>
+          </div>
+          <div class="timer">⏱ {{ timeLeft }}</div>
+          
+          <div class="supported-apps">
+            <span class="app-chip">GPay</span>
+            <span class="app-chip">PhonePe</span>
+            <span class="app-chip">Paytm</span>
+            <span class="app-chip">BHIM</span>
+          </div>
+
+          <div class="separator-or">OR</div>
+          
+          <div class="input-group">
+            <input type="text" [(ngModel)]="upiId" placeholder="Enter UPI ID (e.g. user@oksbi)">
+            <span class="icon">@</span>
+          </div>
+        </div>
+
+        <!-- Card Detail -->
+        <div *ngIf="selectedMethod === 'Cards'" class="detail-content fade-in">
+          <h4>Enter Card Details</h4>
+          <form class="payment-form" (submit)="processPayment($event)">
+             <div class="input-group">
+               <input type="text" [(ngModel)]="cardNumber" name="cardNumber" placeholder="Card Number" maxlength="19" required>
+               <span class="icon">💳</span>
+             </div>
+             <div class="row">
+               <input type="text" [(ngModel)]="cardExpiry" name="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+               <input type="password" [(ngModel)]="cardCvv" name="cardCvv" placeholder="CVV" maxlength="3" required>
+             </div>
+             <input type="text" [(ngModel)]="cardName" name="cardName" placeholder="Name on Card" required>
+             <div class="secure-check">
+               <input type="checkbox" checked disabled> Securely save this card
+             </div>
+          </form>
+        </div>
+
+        <!-- Netbanking Detail -->
+        <div *ngIf="selectedMethod === 'NetBanking'" class="detail-content fade-in">
+          <h4>Popular Banks</h4>
+          <div class="bank-grid">
+             <!-- HDFC -->
+             <div class="bank-item" [class.selected]="selectedBank === 'HDFC'" (click)="selectedBank = 'HDFC'">
+               <div class="bank-logo-img">
+                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                   <rect width="24" height="24" rx="4" fill="#004c8f"/>
+                   <path d="M5 8h2v8H5V8zm4 0h6v2H9v1h6v2H9v1h6v2H9V8zm8 0h2v8h-2V8z" fill="#fff"/>
+                 </svg>
+               </div>
+               <span>HDFC Bank</span>
+             </div>
+             
+             <!-- SBI -->
+             <div class="bank-item" [class.selected]="selectedBank === 'SBI'" (click)="selectedBank = 'SBI'">
+               <div class="bank-logo-img">
+                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                   <circle cx="12" cy="12" r="12" fill="#280071"/>
+                   <circle cx="12" cy="12" r="7" fill="#fff"/>
+                   <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" fill="#280071"/>
+                   <rect x="11" y="12" width="2" height="8" fill="#fff"/>
+                 </svg>
+               </div>
+               <span>State Bank of India</span>
+             </div>
+             
+             <!-- ICICI -->
+             <div class="bank-item" [class.selected]="selectedBank === 'ICICI'" (click)="selectedBank = 'ICICI'">
+               <div class="bank-logo-img">
+                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                   <rect width="24" height="24" rx="4" fill="#f37e20"/>
+                   <path d="M11 6h2v12h-2V6zm-5 0h2v12H6V6zm10 0h2v12h-2V6z" fill="#fff"/>
+                   <path d="M4 6h16v2H4V6zm0 10h16v2H4v-2z" fill="#052d50"/>
+                 </svg>
+               </div>
+               <span>ICICI Bank</span>
+             </div>
+             
+             <!-- Axis -->
+             <div class="bank-item" [class.selected]="selectedBank === 'Axis'" (click)="selectedBank = 'Axis'">
+               <div class="bank-logo-img">
+                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="24" height="24" rx="4" fill="#97144d"/>
+                    <path d="M12 4L4 20h3l5-10 5 10h3L12 4z" fill="#fff"/>
+                 </svg>
+               </div>
+               <span>Axis Bank</span>
+             </div>
+          </div>
+
+        </div>
+
+        <!-- Wallet Detail -->
+        <div *ngIf="selectedMethod === 'Wallet'" class="detail-content fade-in">
+           <h4>Link Wallet</h4>
+           <div class="input-group">
+             <span class="prefix">+91</span>
+             <input type="tel" [(ngModel)]="walletNumber" placeholder="Enter Mobile Number">
+           </div>
+           <p class="wallet-hint">OTP will be sent to this number</p>
+        </div>
+
+        <!-- Action Button -->
+        <div class="spacer-bottom"></div>
+        <button class="pay-btn" (click)="processPayment()" [disabled]="isProcessing">
+          <span *ngIf="!isProcessing">Verify & Pay ₹{{ numericPrice }}</span>
+          <span *ngIf="isProcessing" class="spinner"></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Success Popup -->
+<div class="success-popup" *ngIf="showSuccessPopup">
+  <div class="popup-content">
+    <div class="success-icon-wrapper">
+      <div class="check-icon">✓</div>
+    </div>
+    <h2>Payment Successful!</h2>
+    <p>You have successfully subscribed to the <strong>{{ planName }}</strong>.</p>
+    <div class="receipt-info">
+      <div class="receipt-row">
+        <span>Amount Paid</span>
+        <span class="receipt-value copy">₹{{ numericPrice }}</span>
+      </div>
+      <div class="receipt-row">
+        <span>Transaction ID</span>
+        <span class="receipt-value">TXN{{ '' + (10000000 + (numericPrice * 5)) | slice:0:8 }}</span>
+      </div>
+    </div>
+    <button class="success-btn" (click)="closePopup()">Go to Dashboard</button>
+  </div>
+</div>
